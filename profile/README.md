@@ -73,10 +73,10 @@ pip install meterhold        # Zero-dependency sync Python 3.11+ SDK (or meterho
 
 ### Verified Production Invariants
 
-| Capability | Verified Production Guarantee |
+| Capability | Observed Live Benchmark (`us-east-1`) |
 | :--- | :--- |
 | **In-Region Pre-Auth Latency** | **`19.0 ms` p50** (`27.9 ms` p95) on ARM64 Graviton2 Lambda + DynamoDB (`164 B` payload) |
-| **Zero-Overshoot Concurrency** | **`10/10` parallel burst requests** held strictly within integer micro-USD cap (`$0.00` overshoot) |
+| **Zero-Overshoot Concurrency** | **`10/10` parallel burst requests** held strictly within integer micro-USD cap (`$0.00` observed burst overshoot) |
 | **Zero-Risk Shadow Rollout** | `enforcement_mode = "shadow"` admits `200` while logging `WOULD_DENY` / `WOULD_DOWNGRADE` receipts |
 | **Long-Context & GAAP Ready** | Built-in long-context cliff multipliers, reasoning tokens, and `COGS` / `R_AND_D` / `EVAL` cost categories |
 | **Hierarchical Sub-Agent Caps** | Atomic monthly tenant cap + per-run cap + `rootRunId` sub-agent envelope via strict W3C `baggage` |
